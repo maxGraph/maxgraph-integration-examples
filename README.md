@@ -68,3 +68,5 @@ So, prior releasing a new version of this version, the maxGraph version must hav
 Once maxGraph has been updated, the release can be done by running the [release workflow](https://github.com/maxGraph/maxgraph-integration-examples/actions/workflows/release.yml) which:
   - creates the Git tag
   - publishes a GitHub release including the [automatically generated release notes](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes).
+
+With [Claude Code](https://claude.com/claude-code), the `release` skill runs the whole procedure (bump of maxGraph through a pull request, then the release workflow). See [.claude/skills/release/SKILL.md](.claude/skills/release/SKILL.md) for the detailed steps.
