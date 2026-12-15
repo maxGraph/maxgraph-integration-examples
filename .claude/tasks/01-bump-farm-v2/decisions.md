@@ -31,7 +31,7 @@
 - **Question**: what exactly should Dependabot ignore?
 - **Options**: ignore `@farmfe/core` and `@farmfe/cli` entirely; ignore only their major versions; ignore only `@farmfe/core`.
 - **Choice**: ignore the major versions (`version-update:semver-major`) of both packages.
-- **Why**: Farm 1 minor and patch updates keep coming, `@farmfe/cli` 2 requires `@farmfe/core` 2, and according to the GitHub docs an ignore rule restricted by `update-types` does not apply to security updates, which are still created.
+- **Why**: Farm 1 minor and patch updates keep coming, the CLI and the core were bumped together to their v2 and only that pair was measured (`@farmfe/cli` 2.0.0 declares no dependency on `@farmfe/core`, so a CLI 2 with a core 1 was not tested), and according to the GitHub docs an ignore rule restricted by `update-types` does not apply to security updates, which are still created.
 - **Undo**: remove the rule from `.github/dependabot.yml`.
 
 ## 5. Shape of the Dependabot pull request
