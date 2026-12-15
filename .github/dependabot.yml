@@ -22,6 +22,11 @@ updates:
     ignore:
       # TypeScript v6 and v7 require configuration changes and more testing. Keep v5 for now, and update to v6 or v7 later.
       - dependency-name: "typescript"
+      # Farm 2 keeps unused maxGraph classes in the bundle of the farm-ts example (+43%), see https://github.com/maxGraph/maxgraph-integration-examples/pull/344
+      - dependency-name: "@farmfe/core"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@farmfe/cli"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
