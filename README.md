@@ -40,6 +40,7 @@ Build the "shared" package:
 - [TypeScript with Rsbuild](./projects/rsbuild-ts/README.md)
 - [TypeScript with SvelteKit](./projects/sveltekit-ts/README.md)
 - [TypeScript with ViteJs](./projects/vitejs-ts/README.md)
+- [TypeScript with webpack](./projects/webpack-ts/README.md)
 
 ### <a id="maxgraph-dev-version"></a> Use the maxGraph development version
 
