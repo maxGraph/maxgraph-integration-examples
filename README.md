@@ -38,6 +38,7 @@ Build the "shared" package:
 - [TypeScript with Parcel](./projects/parcel-ts/README.md)
 - [TypeScript with Rollup](./projects/rollup-ts/README.md)
 - [TypeScript with Rsbuild](./projects/rsbuild-ts/README.md)
+- [TypeScript with utoo pack (Turbopack based)](./projects/utoo-pack-ts/README.md)
 - [TypeScript with SvelteKit](./projects/sveltekit-ts/README.md)
 - [TypeScript with ViteJs](./projects/vitejs-ts/README.md)
 

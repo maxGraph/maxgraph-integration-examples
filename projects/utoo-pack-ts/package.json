@@ -1,0 +1,12 @@
+{
+  "name": "maxgraph-ts-example-built-with-utoo-pack",
+  "type": "module",
+  "scripts": {
+    "dev": "up dev",
+    "build": "up build"
+  },
+  "devDependencies": {
+    "@utoo/pack": "1.6.22",
+    "@utoo/pack-cli": "1.6.22"
+  }
+}
