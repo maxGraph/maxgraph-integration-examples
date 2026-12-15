@@ -2,7 +2,7 @@
 
 - **Date**: 2026-12-15
 - **Written with**: Claude Code (Claude Opus 5.5)
-- **State**: investigation done, root cause found upstream. Not committed: the bump itself (`@farmfe/cli` ~2.0.0, `@farmfe/core` ~2.0.2). No `ISSUE.md` yet: more information to collect first.
+- **State**: investigation done, root cause found upstream. The bump (`@farmfe/cli` ~2.0.0, `@farmfe/core` ~2.0.2) is in a draft pull request that will not be merged. Dependabot is configured to ignore the Farm major versions in a separate pull request. No `ISSUE.md` yet: more information to collect first.
 
 ## Summary
 
@@ -88,10 +88,22 @@ Information to collect before writing the upstream issue:
 - [ ] Measure how much each of the kept maxGraph classes weighs, to quantify the impact in the issue.
 - [ ] Decide what to ask upstream: an option, an annotation honored on class declarations, or treating an `extends` of an imported class as side effect free when the imported module itself has none.
 
-Validation of the bump, still to do whatever the decision:
+## Validation of the bump
 
-- [ ] `./build-all-examples.bash --fail-at-end`.
-- [ ] `npm audit` no longer reports the advisories of Farm 1 (`zod`, `zod-validation-error`, `tmp`, `external-editor`, `inquirer`).
-- [ ] The example works with `npm run dev -w projects/farm-ts`, and when the built `dist/` is served from a subdirectory (relative `publicPath`).
+Done after merging `main` (which brought the bump of the direct dependencies of the examples), so the lockfile only differs from `main` by Farm and its own dependencies.
 
-Decision pending: merge Farm 2 with the regression documented, wait for an upstream fix, or report upstream first.
+- [x] `./build-all-examples.bash --fail-at-end` passes.
+- [x] The example works with the dev server (`npx farm`): the graph is rendered in headless Chrome, no console error, and the HMR client connects despite the new origin validation of Farm 2.
+- [x] The built `dist/` works when served from a subdirectory (relative `publicPath`): all 18 requests return 200 and the graph is rendered.
+- [ ] `npm audit` does **not** get rid of the Farm advisories. Lockfile audit, compared with `main`:
+  - removed: the advisories coming from `@farmfe/cli` 1 (`inquirer`, `external-editor`, `tmp`);
+  - still there: `zod` and `zod-validation-error`, because `@farmfe/core` 2.0.2 still depends on `zod` 3.25.76;
+  - added: `vite` 5.4.21 and its `esbuild`, new dependencies of `@farmfe/core` 2;
+  - total: 12 advisories on `main`, 10 with Farm 2.
+
+So the assumption that Farm 2 fixes the `zod` advisories was wrong.
+
+## Decision
+
+- The bump is kept in a draft pull request, not meant to be merged, to keep the measures and a branch to re-measure when Farm releases a fix.
+- Dependabot ignores the major versions of `@farmfe/core` and `@farmfe/cli`, so that Farm 2 does not come back in the development dependencies group.
