@@ -10,7 +10,7 @@
     "clean": "farm clean"
   },
   "devDependencies": {
-    "@farmfe/cli": "~1.0.5",
-    "@farmfe/core": "~1.7.11"
+    "@farmfe/cli": "~2.0.0",
+    "@farmfe/core": "~2.0.2"
   }
 }
