@@ -10,7 +10,7 @@ import {
     SelectionCellsHandler,
     SelectionHandler, ShapeRegistry,
 } from '@maxgraph/core';
-import {registerCustomShapes} from "./custom-shapes";
+import {registerCustomShapes} from "./custom-shapes.js";
 
 
 /**
