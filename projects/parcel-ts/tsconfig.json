@@ -1,16 +1,13 @@
 {
   "compilerOptions": {
     "strict": true,
-    "module": "es6",
-    "target": "es6",
+    "module": "ESNext",
+    "target": "ES2020",
     "esModuleInterop": true,
     "isolatedModules": true,
     "sourceMap": true,
-    "lib": [
-      "es6",
-      "dom"
-    ],
-    "moduleResolution": "node",
+    "lib": ["ES2020", "DOM"],
+    "moduleResolution": "bundler",
     "noEmit": true, // tsc only used for checks, Parcel manages file generation
     "forceConsistentCasingInFileNames": true,
   },

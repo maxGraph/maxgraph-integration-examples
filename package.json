@@ -9,7 +9,7 @@
     "@maxgraph/core": "0.25.3"
   },
   "devDependencies": {
-    "typescript": "~5.9.3"
+    "typescript": "~6.0.3"
   },
   "overrides": {
     "@lezer/lr": "1.4.13"

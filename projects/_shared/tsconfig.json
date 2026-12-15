@@ -1,11 +1,12 @@
 {
   "compilerOptions": {
     "outDir": "lib",
-    "target": "ESNext",
+    "rootDir": "src",
+    "target": "ES2020",
     "useDefineForClassFields": true,
     "module": "ESNext",
-    "lib": ["ESNext", "DOM"],
-    "moduleResolution": "Node",
+    "lib": ["ES2020", "DOM"],
+    "moduleResolution": "bundler",
     "strict": true,
     "sourceMap": true,
     "resolveJsonModule": true,
