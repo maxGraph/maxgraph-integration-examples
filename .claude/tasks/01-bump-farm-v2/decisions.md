@@ -33,3 +33,11 @@
 - **Choice**: ignore the major versions (`version-update:semver-major`) of both packages.
 - **Why**: Farm 1 minor and patch updates keep coming, `@farmfe/cli` 2 requires `@farmfe/core` 2, and according to the GitHub docs an ignore rule restricted by `update-types` does not apply to security updates, which are still created.
 - **Undo**: remove the rule from `.github/dependabot.yml`.
+
+## 5. Shape of the Dependabot pull request
+
+- **Question**: branch, title, labels and state of the pull request changing `.github/dependabot.yml`?
+- **Options**: draft or ready for review; labels `dependencies` and `skip-changelog`, or no label.
+- **Choice**: branch `chore/dependabot_ignore_farm_v2` created from `main`, title `chore(dependabot): ignore the major versions of farm`, ready for review (not a draft), labels `dependencies` and `skip-changelog`.
+- **Why**: the change is small and meant to be merged, and it does not change anything for the users of the examples.
+- **Undo**: `gh pr ready --undo`, `gh pr edit --title`, `gh pr edit --remove-label`.
