@@ -15,9 +15,9 @@ Sizes are the sum of the JS files of `dist/`, as `build-all-examples.bash` does.
 | `@farmfe/core` | farm-ts example | `Codec` occurrences | app importing only `ShapeRegistry` | app importing only `constants` |
 |---|---|---|---|---|
 | 1.7.11 | 399.4 kB (2 files) | 0 | 8.2 kB | 6.6 kB |
-| 2.0.0-beta.11 | 399.5 kB | 0 | 7.7 kB | not measured |
-| 2.0.0 | 571.0 kB (5 files) | 23 | 562.5 kB | not measured |
-| 2.0.1 | 571.0 kB | 23 | 562.5 kB | not measured |
+| 2.0.0-beta.11 | 399.5 kB | 0 | 7.7 kB | 6.1 kB |
+| 2.0.0 | 571.0 kB (5 files) | 23 | 562.5 kB | 57.3 kB |
+| 2.0.1 | 571.0 kB | 23 | 562.5 kB | 57.3 kB |
 | 2.0.2 | 571.0 kB | 23 | 562.5 kB | 57.3 kB |
 
 - The regression appears between 2.0.0-beta.11 and 2.0.0. 2.0.0-beta.0 does not build with `@farmfe/cli` 2.0.0 (not investigated).
