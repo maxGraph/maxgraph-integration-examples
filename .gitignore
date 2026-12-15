@@ -109,3 +109,4 @@ dist
 
 # Build directories
 .parcel-cache
+.turbopack
